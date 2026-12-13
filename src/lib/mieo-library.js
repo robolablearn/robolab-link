@@ -26,14 +26,19 @@ const LIBRARY_DIR = path.join(__dirname, '../upload')
 /**
  * What gets copied to the board, in the order it is copied.
  *
- * display.py and sound.py before mieo.py because mieo imports both, and
- * boot.py last because
- * it is what runs both mieoupload and mieoble: a board interrupted mid-upload
- * is then left pointing at a library it actually has.
+ * display.py and sound.py before mieo.py because mieo imports both,
+ * the add-on modules' libraries (lcd, oled, mpu6050, dhtsensor, gassensor,
+ * rainsensor, soundsensor, irsensor, pirsensor, lightsensor, soilsensor,
+ * tiltsensor, tmp36, potentiometer) after pins.py, which they import, and
+ * boot.py last because it is what runs both mieoupload and mieoble: a board
+ * interrupted mid-upload is then left pointing at a library it actually has.
  * @readonly
  */
 const LIBRARY_FILES = ['display.py', 'sound.py', 'pins.py', 'motors.py',
-    'linefollower.py', 'mieo.py', 'mieoble.py', 'mieoupload.py', 'boot.py'];
+    'linefollower.py', 'mieo.py', 'lcd.py', 'oled.py', 'mpu6050.py', 'dhtsensor.py',
+    'gassensor.py', 'rainsensor.py', 'soundsensor.py', 'irsensor.py',
+    'pirsensor.py', 'lightsensor.py', 'soilsensor.py', 'tiltsensor.py', 'tmp36.py', 'potentiometer.py',
+    'mieoble.py', 'mieoupload.py', 'boot.py'];
 
 /** Where the board records the checksum of each library file it holds. */
 const VERSION_FILE = 'libver.json';
